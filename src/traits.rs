@@ -1,16 +1,11 @@
-// Indicator traits
-//
-
 /// Resets an indicator to the initial state.
 pub trait Reset {
     fn reset(&mut self);
 }
-
 /// Return the period used by the indicator.
 pub trait Period {
     fn period(&self) -> usize;
 }
-
 /// Consumes a data item of type `T` and returns `Output`.
 ///
 /// Typically `T` can be `f64` or a struct similar to [DataItem](struct.DataItem.html), that implements
@@ -24,27 +19,22 @@ pub trait Next<T> {
     type Output;
     fn next(&mut self, input: T) -> Self::Output;
 }
-
 /// Open price of a particular period.
 pub trait Open {
     fn open(&self) -> f64;
 }
-
 /// Close price of a particular period.
 pub trait Close {
     fn close(&self) -> f64;
 }
-
 /// Lowest price of a particular period.
 pub trait Low {
     fn low(&self) -> f64;
 }
-
 /// Highest price of a particular period.
 pub trait High {
     fn high(&self) -> f64;
 }
-
 /// Trading volume of a particular trading period.
 pub trait Volume {
     fn volume(&self) -> f64;

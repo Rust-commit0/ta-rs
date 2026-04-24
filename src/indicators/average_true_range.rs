@@ -1,12 +1,9 @@
 use std::fmt;
-
 use crate::errors::Result;
 use crate::indicators::{ExponentialMovingAverage, TrueRange};
 use crate::{Close, High, Low, Next, Period, Reset};
-
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
-
 /// Average true range (ATR).
 ///
 /// A technical analysis volatility indicator, originally developed by J. Welles Wilder.
@@ -63,64 +60,48 @@ pub struct AverageTrueRange {
     true_range: TrueRange,
     ema: ExponentialMovingAverage,
 }
-
 impl AverageTrueRange {
     pub fn new(period: usize) -> Result<Self> {
-        Ok(Self {
-            true_range: TrueRange::new(),
-            ema: ExponentialMovingAverage::new(period)?,
-        })
+        panic!("STUB: not implemented");
     }
 }
-
 impl Period for AverageTrueRange {
     fn period(&self) -> usize {
-        self.ema.period()
+        panic!("STUB: not implemented");
     }
 }
-
 impl Next<f64> for AverageTrueRange {
     type Output = f64;
-
     fn next(&mut self, input: f64) -> Self::Output {
-        self.ema.next(self.true_range.next(input))
+        panic!("STUB: not implemented");
     }
 }
-
 impl<T: High + Low + Close> Next<&T> for AverageTrueRange {
     type Output = f64;
-
     fn next(&mut self, input: &T) -> Self::Output {
-        self.ema.next(self.true_range.next(input))
+        panic!("STUB: not implemented");
     }
 }
-
 impl Reset for AverageTrueRange {
     fn reset(&mut self) {
-        self.true_range.reset();
-        self.ema.reset();
+        panic!("STUB: not implemented");
     }
 }
-
 impl Default for AverageTrueRange {
     fn default() -> Self {
-        Self::new(14).unwrap()
+        panic!("STUB: not implemented");
     }
 }
-
 impl fmt::Display for AverageTrueRange {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "ATR({})", self.ema.period())
+        panic!("STUB: not implemented");
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::test_helper::*;
-
     test_indicator!(AverageTrueRange);
-
     #[test]
     fn test_new() {
         assert!(AverageTrueRange::new(0).is_err());
@@ -129,36 +110,28 @@ mod tests {
     #[test]
     fn test_next() {
         let mut atr = AverageTrueRange::new(3).unwrap();
-
         let bar1 = Bar::new().high(10).low(7.5).close(9);
         let bar2 = Bar::new().high(11).low(9).close(9.5);
         let bar3 = Bar::new().high(9).low(5).close(8);
-
-        assert_eq!(atr.next(&bar1), 2.5);
-        assert_eq!(atr.next(&bar2), 2.25);
-        assert_eq!(atr.next(&bar3), 3.375);
+        assert_eq!(atr.next(& bar1), 2.5);
+        assert_eq!(atr.next(& bar2), 2.25);
+        assert_eq!(atr.next(& bar3), 3.375);
     }
-
     #[test]
     fn test_reset() {
         let mut atr = AverageTrueRange::new(9).unwrap();
-
         let bar1 = Bar::new().high(10).low(7.5).close(9);
         let bar2 = Bar::new().high(11).low(9).close(9.5);
-
         atr.next(&bar1);
         atr.next(&bar2);
-
         atr.reset();
         let bar3 = Bar::new().high(60).low(15).close(51);
-        assert_eq!(atr.next(&bar3), 45.0);
+        assert_eq!(atr.next(& bar3), 45.0);
     }
-
     #[test]
     fn test_default() {
         AverageTrueRange::default();
     }
-
     #[test]
     fn test_display() {
         let indicator = AverageTrueRange::new(8).unwrap();

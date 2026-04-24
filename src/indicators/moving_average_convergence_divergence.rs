@@ -1,11 +1,9 @@
 use std::fmt;
-
 use crate::errors::Result;
 use crate::indicators::ExponentialMovingAverage as Ema;
 use crate::{Close, Next, Period, Reset};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
-
 /// Moving average converge divergence (MACD).
 ///
 /// The MACD indicator (or "oscillator") is a collection of three time series
@@ -58,98 +56,65 @@ pub struct MovingAverageConvergenceDivergence {
     slow_ema: Ema,
     signal_ema: Ema,
 }
-
 impl MovingAverageConvergenceDivergence {
-    pub fn new(fast_period: usize, slow_period: usize, signal_period: usize) -> Result<Self> {
-        Ok(Self {
-            fast_ema: Ema::new(fast_period)?,
-            slow_ema: Ema::new(slow_period)?,
-            signal_ema: Ema::new(signal_period)?,
-        })
+    pub fn new(
+        fast_period: usize,
+        slow_period: usize,
+        signal_period: usize,
+    ) -> Result<Self> {
+        panic!("STUB: not implemented");
     }
 }
-
 #[derive(Debug, Clone, PartialEq)]
 pub struct MovingAverageConvergenceDivergenceOutput {
     pub macd: f64,
     pub signal: f64,
     pub histogram: f64,
 }
-
 impl From<MovingAverageConvergenceDivergenceOutput> for (f64, f64, f64) {
     fn from(mo: MovingAverageConvergenceDivergenceOutput) -> Self {
-        (mo.macd, mo.signal, mo.histogram)
+        panic!("STUB: not implemented");
     }
 }
-
 impl Next<f64> for MovingAverageConvergenceDivergence {
     type Output = MovingAverageConvergenceDivergenceOutput;
-
     fn next(&mut self, input: f64) -> Self::Output {
-        let fast_val = self.fast_ema.next(input);
-        let slow_val = self.slow_ema.next(input);
-
-        let macd = fast_val - slow_val;
-        let signal = self.signal_ema.next(macd);
-        let histogram = macd - signal;
-
-        MovingAverageConvergenceDivergenceOutput {
-            macd,
-            signal,
-            histogram,
-        }
+        panic!("STUB: not implemented");
     }
 }
-
 impl<T: Close> Next<&T> for MovingAverageConvergenceDivergence {
     type Output = MovingAverageConvergenceDivergenceOutput;
-
     fn next(&mut self, input: &T) -> Self::Output {
-        self.next(input.close())
+        panic!("STUB: not implemented");
     }
 }
-
 impl Reset for MovingAverageConvergenceDivergence {
     fn reset(&mut self) {
-        self.fast_ema.reset();
-        self.slow_ema.reset();
-        self.signal_ema.reset();
+        panic!("STUB: not implemented");
     }
 }
-
 impl Default for MovingAverageConvergenceDivergence {
     fn default() -> Self {
-        Self::new(12, 26, 9).unwrap()
+        panic!("STUB: not implemented");
     }
 }
-
 impl fmt::Display for MovingAverageConvergenceDivergence {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "MACD({}, {}, {})",
-            self.fast_ema.period(),
-            self.slow_ema.period(),
-            self.signal_ema.period()
-        )
+        panic!("STUB: not implemented");
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::test_helper::*;
     type Macd = MovingAverageConvergenceDivergence;
-
     test_indicator!(Macd);
-
     fn round(nums: (f64, f64, f64)) -> (f64, f64, f64) {
         let n0 = (nums.0 * 100.0).round() / 100.0;
         let n1 = (nums.1 * 100.0).round() / 100.0;
         let n2 = (nums.2 * 100.0).round() / 100.0;
         (n0, n1, n2)
     }
-
     #[test]
     fn test_new() {
         assert!(Macd::new(0, 1, 1).is_err());
@@ -157,11 +122,9 @@ mod tests {
         assert!(Macd::new(1, 1, 0).is_err());
         assert!(Macd::new(1, 1, 1).is_ok());
     }
-
     #[test]
     fn test_macd() {
         let mut macd = Macd::new(3, 6, 4).unwrap();
-
         assert_eq!(round(macd.next(2.0).into()), (0.0, 0.0, 0.0));
         assert_eq!(round(macd.next(3.0).into()), (0.21, 0.09, 0.13));
         assert_eq!(round(macd.next(4.2).into()), (0.52, 0.26, 0.26));
@@ -169,25 +132,19 @@ mod tests {
         assert_eq!(round(macd.next(6.7).into()), (1.15, 0.83, 0.32));
         assert_eq!(round(macd.next(6.5).into()), (0.94, 0.87, 0.07));
     }
-
     #[test]
     fn test_reset() {
         let mut macd = Macd::new(3, 6, 4).unwrap();
-
         assert_eq!(round(macd.next(2.0).into()), (0.0, 0.0, 0.0));
         assert_eq!(round(macd.next(3.0).into()), (0.21, 0.09, 0.13));
-
         macd.reset();
-
         assert_eq!(round(macd.next(2.0).into()), (0.0, 0.0, 0.0));
         assert_eq!(round(macd.next(3.0).into()), (0.21, 0.09, 0.13));
     }
-
     #[test]
     fn test_default() {
         Macd::default();
     }
-
     #[test]
     fn test_display() {
         let indicator = Macd::new(13, 30, 10).unwrap();

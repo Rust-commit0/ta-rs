@@ -1,10 +1,8 @@
 use std::fmt;
-
 use crate::errors::{Result, TaError};
 use crate::{Low, Next, Period, Reset};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
-
 /// Returns the lowest value in a given time frame.
 ///
 /// # Parameters
@@ -31,108 +29,59 @@ pub struct Minimum {
     cur_index: usize,
     deque: Box<[f64]>,
 }
-
 impl Minimum {
     pub fn new(period: usize) -> Result<Self> {
-        match period {
-            0 => Err(TaError::InvalidParameter),
-            _ => Ok(Self {
-                period,
-                min_index: 0,
-                cur_index: 0,
-                deque: vec![f64::INFINITY; period].into_boxed_slice(),
-            }),
-        }
+        panic!("STUB: not implemented");
     }
-
     fn find_min_index(&self) -> usize {
-        let mut min = f64::INFINITY;
-        let mut index: usize = 0;
-
-        for (i, &val) in self.deque.iter().enumerate() {
-            if val < min {
-                min = val;
-                index = i;
-            }
-        }
-
-        index
+        panic!("STUB: not implemented");
     }
 }
-
 impl Period for Minimum {
     fn period(&self) -> usize {
-        self.period
+        panic!("STUB: not implemented");
     }
 }
-
 impl Next<f64> for Minimum {
     type Output = f64;
-
     fn next(&mut self, input: f64) -> Self::Output {
-        self.deque[self.cur_index] = input;
-
-        if input < self.deque[self.min_index] {
-            self.min_index = self.cur_index;
-        } else if self.min_index == self.cur_index {
-            self.min_index = self.find_min_index();
-        }
-
-        self.cur_index = if self.cur_index + 1 < self.period {
-            self.cur_index + 1
-        } else {
-            0
-        };
-
-        self.deque[self.min_index]
+        panic!("STUB: not implemented");
     }
 }
-
 impl<T: Low> Next<&T> for Minimum {
     type Output = f64;
-
     fn next(&mut self, input: &T) -> Self::Output {
-        self.next(input.low())
+        panic!("STUB: not implemented");
     }
 }
-
 impl Reset for Minimum {
     fn reset(&mut self) {
-        for i in 0..self.period {
-            self.deque[i] = f64::INFINITY;
-        }
+        panic!("STUB: not implemented");
     }
 }
-
 impl Default for Minimum {
     fn default() -> Self {
-        Self::new(14).unwrap()
+        panic!("STUB: not implemented");
     }
 }
-
 impl fmt::Display for Minimum {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "MIN({})", self.period)
+        panic!("STUB: not implemented");
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::test_helper::*;
-
     test_indicator!(Minimum);
-
     #[test]
     fn test_new() {
         assert!(Minimum::new(0).is_err());
         assert!(Minimum::new(1).is_ok());
     }
-
     #[test]
     fn test_next() {
         let mut min = Minimum::new(3).unwrap();
-
         assert_eq!(min.next(4.0), 4.0);
         assert_eq!(min.next(1.2), 1.2);
         assert_eq!(min.next(5.0), 1.2);
@@ -141,40 +90,32 @@ mod tests {
         assert_eq!(min.next(6.0), 3.0);
         assert_eq!(min.next(7.0), 4.0);
         assert_eq!(min.next(8.0), 6.0);
-        assert_eq!(min.next(-9.0), -9.0);
-        assert_eq!(min.next(0.0), -9.0);
+        assert_eq!(min.next(- 9.0), - 9.0);
+        assert_eq!(min.next(0.0), - 9.0);
     }
-
     #[test]
     fn test_next_with_bars() {
         fn bar(low: f64) -> Bar {
             Bar::new().low(low)
         }
-
         let mut min = Minimum::new(3).unwrap();
-
-        assert_eq!(min.next(&bar(4.0)), 4.0);
-        assert_eq!(min.next(&bar(4.0)), 4.0);
-        assert_eq!(min.next(&bar(1.2)), 1.2);
-        assert_eq!(min.next(&bar(5.0)), 1.2);
+        assert_eq!(min.next(& bar(4.0)), 4.0);
+        assert_eq!(min.next(& bar(4.0)), 4.0);
+        assert_eq!(min.next(& bar(1.2)), 1.2);
+        assert_eq!(min.next(& bar(5.0)), 1.2);
     }
-
     #[test]
     fn test_reset() {
         let mut min = Minimum::new(10).unwrap();
-
         assert_eq!(min.next(5.0), 5.0);
         assert_eq!(min.next(7.0), 5.0);
-
         min.reset();
         assert_eq!(min.next(8.0), 8.0);
     }
-
     #[test]
     fn test_default() {
         Minimum::default();
     }
-
     #[test]
     fn test_display() {
         let indicator = Minimum::new(10).unwrap();

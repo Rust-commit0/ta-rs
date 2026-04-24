@@ -1,5 +1,4 @@
 use super::{Close, High, Low, Open, Volume};
-
 #[derive(Debug, PartialEq)]
 pub struct Bar {
     open: f64,
@@ -8,99 +7,56 @@ pub struct Bar {
     close: f64,
     volume: f64,
 }
-
 impl Bar {
     pub fn new() -> Self {
-        Self {
-            open: 0.0,
-            close: 0.0,
-            low: 0.0,
-            high: 0.0,
-            volume: 0.0,
-        }
+        panic!("STUB: not implemented");
     }
-
-    //pub fn open<T: Into<f64>>(mut self, val :T ) -> Self {
-    //    self.open = val.into();
-    //    self
-    //}
-
     pub fn high<T: Into<f64>>(mut self, val: T) -> Self {
-        self.high = val.into();
-        self
+        panic!("STUB: not implemented");
     }
-
     pub fn low<T: Into<f64>>(mut self, val: T) -> Self {
-        self.low = val.into();
-        self
+        panic!("STUB: not implemented");
     }
-
     pub fn close<T: Into<f64>>(mut self, val: T) -> Self {
-        self.close = val.into();
-        self
+        panic!("STUB: not implemented");
     }
-
     pub fn volume(mut self, val: f64) -> Self {
-        self.volume = val;
-        self
+        panic!("STUB: not implemented");
     }
 }
-
 impl Open for Bar {
     fn open(&self) -> f64 {
-        self.open
+        panic!("STUB: not implemented");
     }
 }
-
 impl Close for Bar {
     fn close(&self) -> f64 {
-        self.close
+        panic!("STUB: not implemented");
     }
 }
-
 impl Low for Bar {
     fn low(&self) -> f64 {
-        self.low
+        panic!("STUB: not implemented");
     }
 }
-
 impl High for Bar {
     fn high(&self) -> f64 {
-        self.high
+        panic!("STUB: not implemented");
     }
 }
-
 impl Volume for Bar {
     fn volume(&self) -> f64 {
-        self.volume
+        panic!("STUB: not implemented");
     }
 }
-
 pub fn round(num: f64) -> f64 {
-    (num * 1000.0).round() / 1000.00
+    panic!("STUB: not implemented");
 }
-
 macro_rules! test_indicator {
     ($i:tt) => {
-        #[test]
-        fn test_indicator() {
-            let bar = Bar::new();
-
-            // ensure Default trait is implemented
-            let mut indicator = $i::default();
-
-            // ensure Next<f64> is implemented
-            let first_output = indicator.next(12.3);
-
-            // ensure next accepts &DataItem as well
-            indicator.next(&bar);
-
-            // ensure Reset is implemented and works correctly
-            indicator.reset();
-            assert_eq!(indicator.next(12.3), first_output);
-
-            // ensure Display is implemented
-            format!("{}", indicator);
-        }
+        #[test] fn test_indicator() { let bar = Bar::new(); let mut indicator = $i
+        ::default(); let first_output = indicator.next(12.3); indicator.next(& bar);
+        indicator.reset(); assert_eq!(indicator.next(12.3), first_output); format!("{}",
+        indicator); }
     };
 }
